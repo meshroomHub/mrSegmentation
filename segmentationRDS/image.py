@@ -111,7 +111,7 @@ def fromRawToUsualOrientation(x, y, width, height, PAR, orientation):
         x1 = xtmp
     return(x1, y1)
 
-def loadImage(imagePath: str, applyPAR: bool = False, applyOrientation: bool = True, srgb: bool = True, withAlpha: bool = False):
+def loadImage(imagePath: str, applyPAR: bool = False, applyOrientation: bool = True, srgb: bool = True, withAlpha: bool = False, clamp: bool = True):
     oiio_input = oiio.ImageInput.open(imagePath)
     oiio_spec = oiio_input.spec()
     oiio_input.close()
@@ -139,8 +139,9 @@ def loadImage(imagePath: str, applyPAR: bool = False, applyOrientation: bool = T
         oiio_image_buf = oiio.ImageBufAlgo.resize(oiio_image_buf, roi=oiio.ROI(0, w, 0, nh, 0, 1, 0, c+1))
         oiio_image = oiio_image_buf.get_pixels(format=oiio.FLOAT)
 
-    # Same bits as the former OIIO max/min clamp (NaN, inf and -0 included), ~5x faster
-    oiio_image = np.ascontiguousarray(np.clip(oiio_image, 0.0, 1.0), dtype=np.float32)
+    if clamp:
+        # Same bits as the former OIIO max/min clamp (NaN, inf and -0 included), ~5x faster
+        oiio_image = np.ascontiguousarray(np.clip(oiio_image, 0.0, 1.0), dtype=np.float32)
 
     return (oiio_image, h, w, pixelAspectRatio, orientation)
 
