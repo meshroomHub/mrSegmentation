@@ -9,7 +9,11 @@
             "VideoSegmentationSam3Boxes": "5.0",
             "VideoSegmentationSam3Text": "2.0"
         },
-        "template": true
+        "template": true,
+        "templateInfo": {
+            "category": "Segmentation",
+            "icon": "content_cut"
+        }
     },
     "graph": {
         "CameraInit_1": {
