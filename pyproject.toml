@@ -20,6 +20,8 @@ dependencies = [
     "einops",  # needed for birefnet
     "kornia",  # needed for birefnet
     "sam3",
+    "triton==3.1.0; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version < '3.13'",
+    "triton-windows==3.1.*; sys_platform == 'win32'",
     "setuptools<81",  # sam3 imports pkg_resources, removed from setuptools 81
     "psutil",  # needed for sam3
     "numpy<2",  # pyalicevision is built against NumPy 1.x.
