@@ -1,6 +1,6 @@
 [project]
 name = "mrSegmentation"
-version = "1.6.0"
+version = "1.7.0"
 description = "Segmentation and matting nodes for Meshroom."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -20,16 +20,19 @@ dependencies = [
     "einops",  # needed for birefnet
     "kornia",  # needed for birefnet
     "sam3",
+    "triton==3.1.0; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version < '3.13'",
+    "triton-windows==3.1.*; sys_platform == 'win32'",
     "setuptools<81",  # sam3 imports pkg_resources, removed from setuptools 81
     "psutil",  # needed for sam3
     "numpy<2",  # pyalicevision is built against NumPy 1.x.
-    "OpenImageIO<3.1.7",  # imported by segmentationRDS, not provided by Meshroom; wheels >= 3.1.7 require NumPy 2.
+    "OpenImageIO>=3.1",
 ]
 
 # Meshroom discovers the nodes from the plugin folder, not site-packages.
 # uv only installs the plugin's dependencies into its venv.
 [tool.uv]
 package = false
+exclude-dependencies = ["OpenImageIO"]
 
 [tool.uv.sources]
 torch = { index = "pytorch-cu124" }
