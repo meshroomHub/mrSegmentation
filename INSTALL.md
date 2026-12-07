@@ -11,6 +11,11 @@ The plugin manager creates the plugin's virtual environment from `pyproject.toml
 downloads the RAM++, Grounding DINO, SAM and SAM 3 models (about 9.9 GB) into its `models` folder.
 See [SAM 3 model](#sam-3-model) for the SAM 3 checkpoint and its license.
 
+On Windows, use 64-bit CPython 3.10–3.12 and install the
+[Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+The plugin manager installs `triton-windows` 3.1, which provides the `triton` module for SAM 3
+and matches PyTorch 2.5.1.
+
 ## Manual installation
 
 For the installation, a version of Python >= 3.9 is required.
@@ -104,7 +109,8 @@ sha256sum /path/to/sam3/sam3.pt  # 9999e2341ceef5e136daa386eecb55cb414446a00ac2b
 export RDS_SAM3_MODEL_PATH=/path/to/sam3/sam3.pt
 ```
 
-The `sam3` package must also be installed in the virtual environment:
+For a manual SAM 3 installation, use CPython 3.10–3.12 and install the Python packages in the virtual environment:
 ```
 pip install "sam3 @ git+https://github.com/facebookresearch/sam3.git@7f473cfd983d5eb43040ff608f66bff0d7bdcb53" "setuptools<81" psutil
+pip install "triton==3.1.0; sys_platform == 'linux' and platform_machine == 'x86_64'" "triton-windows==3.1.*; sys_platform == 'win32'"
 ```
