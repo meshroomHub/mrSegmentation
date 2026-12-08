@@ -1,6 +1,5 @@
 __version__ = "1.0"
 
-from chunk import Chunk
 import os
 from pathlib import Path
 
