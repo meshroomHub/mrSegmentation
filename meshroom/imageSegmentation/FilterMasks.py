@@ -7,7 +7,7 @@ from meshroom.core.utils import VERBOSE_LEVEL
 
 class FilterMasks(desc.Node):
 
-    category = 'Utils'
+    category = "Masks/Operations"
     documentation = '''Apply selected operation to a set of input masks'''
 
     inputs = [

@@ -22,7 +22,7 @@ In order to associate a point to a given submask, it must be colored with the su
     size = avpar.DynamicViewsSize("input")
     gpu = desc.Level.EXTREME
 
-    category = "Segmentation"
+    category = "Masks/Video Segmentation"
 
     image_paths = []
 

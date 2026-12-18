@@ -9,7 +9,7 @@ from meshroom.core.utils import VERBOSE_LEVEL
 
 class BBoxesBlurExpansion(desc.Node):
 
-    category = "Utils"
+    category = "Masks/Operations"
     documentation = """
 Expands the bounding boxes of a bboxes.json file by a margin in pixels, so that the semi-transparent parts of blurred
 objects are not cut by the crop of the matting nodes (VideoMatting...).

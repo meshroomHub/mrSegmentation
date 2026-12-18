@@ -95,7 +95,7 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
     gpu = lambda node: desc.Level.EXTREME if node.useOnlyHighPowerGpu.value else desc.Level.INTENSIVE
     # _cuda_tag = "cuda24G"
 
-    category = "Segmentation"
+    category = "Masks/Video Segmentation"
 
     image_paths = []
 

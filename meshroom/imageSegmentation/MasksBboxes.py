@@ -9,7 +9,7 @@ logger = logging.getLogger("MasksBboxes")
 
 class MasksBboxes(desc.Node):
 
-    category = "Utils"
+    category = "Masks/Operations"
     documentation = "Extract bounding boxes from a set of input masks."
 
     inputs = [

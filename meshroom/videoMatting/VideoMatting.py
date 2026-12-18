@@ -29,7 +29,7 @@ Matting node for video sequences.
     parallelization = ChunkCountParallelization()
     gpu = lambda node: desc.Level.EXTREME if node.inferenceSize.value == 2048 else desc.Level.INTENSIVE
 
-    category = "Matting"
+    category = "Masks/Matting"
 
     inputs = [
         desc.File(

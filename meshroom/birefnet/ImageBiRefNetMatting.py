@@ -11,7 +11,7 @@ class ImageBiRefNetMatting(desc.Node):
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
-    category = "Matting"
+    category = "Masks/Matting"
     documentation = """
 Based on the BiRefNet model, the node generates a matte from a set of bounding boxes.
 
