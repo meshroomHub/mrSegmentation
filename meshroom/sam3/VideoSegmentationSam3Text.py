@@ -68,7 +68,7 @@ cryptomatte from a text prompt.
     text_prompts = []
     image_paths = []
 
-    category = "Segmentation"
+    category = "Masks/Video Segmentation"
 
     inputs = [
         desc.File(

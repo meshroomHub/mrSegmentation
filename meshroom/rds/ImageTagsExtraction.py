@@ -12,7 +12,7 @@ class ImageTagsExtraction(desc.Node):
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
-    category = "Utils"
+    category = "Masks/Detection"
     documentation = """
 Generate a set of tags corresponding to recognized elements using a recognition model.
 """

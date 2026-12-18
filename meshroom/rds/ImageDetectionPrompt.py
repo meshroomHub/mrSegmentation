@@ -12,7 +12,7 @@ class ImageDetectionPrompt(desc.Node):
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
-    category = "Utils"
+    category = "Masks/Detection"
     documentation = """
 Generate bounded boxes corresponding to the input text prompt.
 

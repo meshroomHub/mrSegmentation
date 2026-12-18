@@ -20,7 +20,7 @@ positive bounding boxes and "neg" for the negative ones.
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
-    category = "Segmentation"
+    category = "Masks/Image Segmentation"
 
     inputs = [
         desc.File(

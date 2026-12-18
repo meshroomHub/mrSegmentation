@@ -12,7 +12,7 @@ class ImageSegmentationPrompt(desc.Node):
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
-    category = "Segmentation"
+    category = "Masks/Image Segmentation"
     documentation = """
 Generate a binary mask corresponding to the input text prompt.
 First a recognition model (image to tags) is launched on the input image.

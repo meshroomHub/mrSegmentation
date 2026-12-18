@@ -21,7 +21,7 @@ The result is stored in a new prompt '<firstPrompt>-Full'.
 - **Merge Instances**: after the merging of the secondary prompts, all the instances of '<firstPrompt>-Full'
   are merged into a single instance (id 0).
 """
-    category = "Segmentation"
+    category = "Masks/Operations"
 
     inputs = [
         desc.File(

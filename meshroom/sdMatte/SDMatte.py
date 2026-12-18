@@ -15,7 +15,7 @@ class SDMatte(desc.Node):
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
-    category = "Matting"
+    category = "Masks/Matting"
     documentation = """
 Based on the SDMatte matting network, the node generates a matte from a bounding box, a mask or a set of points.
 Only one type of driving prompt must be provided for a given image.

@@ -15,7 +15,7 @@ class MEMatte(desc.Node):
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
-    category = "Matting"
+    category = "Masks/Matting"
     documentation = """
 This module implements a Meshroom matting node based on the MEMatte 
 (Memory Efficient Matting) network. It generates high-quality alpha
