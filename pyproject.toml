@@ -1,6 +1,6 @@
 [project]
 name = "mrSegmentation"
-version = "1.7.0"
+version = "1.7.1"
 description = "Segmentation and matting nodes for Meshroom."
 readme = "README.md"
 requires-python = ">=3.10"
