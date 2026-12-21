@@ -1,30 +1,499 @@
 {
     "header": {
-        "releaseVersion": "2025.1.0",
-        "fileVersion": "2.0",
-        "nodesVersions": {
-            "CameraInit": "12.0",
-            "CopyFiles": "1.3",
-            "ImageDetectionPrompt": "1.0",
-            "ImageSegmentationBox": "1.0"
-        },
+        "releaseVersion": "2026.1.0",
+        "fileVersion": "2.2",
         "template": true,
         "templateInfo": {
             "category": "Segmentation",
             "icon": "content_cut"
         }
     },
+    "nodeDescriptions": {
+        "CameraInit": {
+            "13.0": {
+                "inputs": {
+                    "viewpoints": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "GroupAttribute",
+                            "name": "viewpoint",
+                            "items": {
+                                "viewId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "poseId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "path": {
+                                    "type": "File",
+                                    "value": ""
+                                },
+                                "intrinsicId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "rigId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "subPoseId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "metadata": {
+                                    "type": "StringParam",
+                                    "value": ""
+                                }
+                            }
+                        }
+                    },
+                    "intrinsics": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "GroupAttribute",
+                            "name": "intrinsic",
+                            "items": {
+                                "intrinsicId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "useFocalLengthPrior": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "focalLength": {
+                                    "type": "FloatParam",
+                                    "value": 1000.0
+                                },
+                                "pixelRatio": {
+                                    "type": "FloatParam",
+                                    "value": 1.0
+                                },
+                                "pixelRatioLocked": {
+                                    "type": "BoolParam",
+                                    "value": true
+                                },
+                                "scaleLocked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "offsetLocked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "distortionLocked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "type": {
+                                    "type": "ChoiceParam",
+                                    "value": "pinhole",
+                                    "values": [
+                                        "pinhole",
+                                        "equidistant",
+                                        "equirectangular"
+                                    ]
+                                },
+                                "distortionType": {
+                                    "type": "ChoiceParam",
+                                    "value": "radialk3",
+                                    "values": [
+                                        "none",
+                                        "radialk1",
+                                        "radialk3",
+                                        "radialk3pt",
+                                        "brown",
+                                        "fisheye4",
+                                        "fisheye1"
+                                    ]
+                                },
+                                "width": {
+                                    "type": "IntParam",
+                                    "value": 0
+                                },
+                                "height": {
+                                    "type": "IntParam",
+                                    "value": 0
+                                },
+                                "sensorWidth": {
+                                    "type": "FloatParam",
+                                    "value": 36.0
+                                },
+                                "sensorHeight": {
+                                    "type": "FloatParam",
+                                    "value": 24.0
+                                },
+                                "serialNumber": {
+                                    "type": "StringParam",
+                                    "value": ""
+                                },
+                                "principalPoint": {
+                                    "type": "GroupAttribute",
+                                    "name": "principalPoint",
+                                    "items": {
+                                        "x": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        },
+                                        "y": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        }
+                                    }
+                                },
+                                "initializationMode": {
+                                    "type": "ChoiceParam",
+                                    "value": "none",
+                                    "values": [
+                                        "calibrated",
+                                        "estimated",
+                                        "unknown",
+                                        "none"
+                                    ]
+                                },
+                                "distortionInitializationMode": {
+                                    "type": "ChoiceParam",
+                                    "value": "none",
+                                    "values": [
+                                        "calibrated",
+                                        "estimated",
+                                        "unknown",
+                                        "none"
+                                    ]
+                                },
+                                "distortionParams": {
+                                    "type": "ListAttribute",
+                                    "elementDesc": {
+                                        "type": "FloatParam",
+                                        "value": 0.0
+                                    }
+                                },
+                                "undistortionOffset": {
+                                    "type": "GroupAttribute",
+                                    "name": "undistortionOffset",
+                                    "items": {
+                                        "x": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        },
+                                        "y": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        }
+                                    }
+                                },
+                                "undistortionParams": {
+                                    "type": "ListAttribute",
+                                    "elementDesc": {
+                                        "type": "FloatParam",
+                                        "value": 0.0
+                                    }
+                                },
+                                "locked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                }
+                            }
+                        }
+                    },
+                    "sensorDatabase": {
+                        "type": "File",
+                        "value": "${ALICEVISION_SENSOR_DB}"
+                    },
+                    "lensCorrectionProfileInfo": {
+                        "type": "File",
+                        "value": "${ALICEVISION_LENS_PROFILE_INFO}"
+                    },
+                    "lensCorrectionProfileSearchIgnoreCameraModel": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "defaultFieldOfView": {
+                        "type": "FloatParam",
+                        "value": 45.0
+                    },
+                    "groupCameraFallback": {
+                        "type": "ChoiceParam",
+                        "value": "folder",
+                        "values": [
+                            "global",
+                            "folder",
+                            "image"
+                        ]
+                    },
+                    "rawColorInterpretation": {
+                        "type": "ChoiceParam",
+                        "value": "DCPLinearProcessing",
+                        "values": [
+                            "None",
+                            "LibRawNoWhiteBalancing",
+                            "LibRawWhiteBalancing",
+                            "DCPLinearProcessing",
+                            "DCPMetadata",
+                            "Auto"
+                        ]
+                    },
+                    "colorProfileDatabase": {
+                        "type": "File",
+                        "value": "${ALICEVISION_COLOR_PROFILE_DB}"
+                    },
+                    "errorOnMissingColorProfile": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "viewIdMethod": {
+                        "type": "ChoiceParam",
+                        "value": "metadata",
+                        "values": [
+                            "metadata",
+                            "filename"
+                        ]
+                    },
+                    "viewIdRegex": {
+                        "type": "StringParam",
+                        "value": ".*?(\\d+)"
+                    },
+                    "isSequence": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/cameraInit.sfm"
+                    }
+                }
+            }
+        },
+        "CopyFiles": {
+            "1.3": {
+                "inputs": {
+                    "inputFiles": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "output": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {}
+            }
+        },
+        "ImageDetectionPrompt": {
+            "1.0": {
+                "inputs": {
+                    "input": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "recognitionModelPath": {
+                        "type": "File",
+                        "value": "${RDS_RECOGNITION_MODEL_PATH}"
+                    },
+                    "detectionModelPath": {
+                        "type": "File",
+                        "value": "${RDS_DETECTION_MODEL_PATH}"
+                    },
+                    "detectionConfigPath": {
+                        "type": "File",
+                        "value": "${RDS_DETECTION_CONFIG_PATH}"
+                    },
+                    "prompt": {
+                        "type": "StringParam",
+                        "value": "person"
+                    },
+                    "synonyms": {
+                        "type": "StringParam",
+                        "value": "man\nwoman\nboy\ngirl\nhuman\npeople"
+                    },
+                    "forceDetection": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "thresholdDetection": {
+                        "type": "FloatParam",
+                        "value": 0.2
+                    },
+                    "bboxMargin": {
+                        "type": "IntParam",
+                        "value": 0
+                    },
+                    "useGpu": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "outputBboxImage": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "keepFilename": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "extensionOut": {
+                        "type": "ChoiceParam",
+                        "value": "jpg",
+                        "values": [
+                            "png",
+                            "jpg"
+                        ]
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    },
+                    "bboxes": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/<FILESTEM>.jpg"
+                    }
+                }
+            }
+        },
+        "ImageSegmentationBox": {
+            "1.0": {
+                "inputs": {
+                    "input": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "bboxFolder": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "nukeTracker": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "segmentationModelPath": {
+                        "type": "File",
+                        "value": "${RDS_SEGMENTATION_MODEL_PATH}"
+                    },
+                    "maskInvert": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "useGpu": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "keepFilename": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "extensionOut": {
+                        "type": "ChoiceParam",
+                        "value": "exr",
+                        "values": [
+                            "exr",
+                            "png",
+                            "jpg"
+                        ]
+                    },
+                    "outputBboxImage": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    },
+                    "masks": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/<FILESTEM>.exr"
+                    },
+                    "bboxes": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/bboxes_<FILESTEM>.jpg"
+                    }
+                }
+            }
+        }
+    },
     "graph": {
         "CameraInit_1": {
             "nodeType": "CameraInit",
+            "version": "13.0",
             "position": [
                 0,
                 0
             ],
             "inputs": {}
         },
+        "CopyFiles_1": {
+            "nodeType": "CopyFiles",
+            "version": "1.3",
+            "position": [
+                600,
+                0
+            ],
+            "inputs": {
+                "inputFiles": [
+                    "{ImageSegmentationBox_1.output}"
+                ]
+            }
+        },
         "ImageDetectionPrompt_1": {
             "nodeType": "ImageDetectionPrompt",
+            "version": "1.0",
             "position": [
                 200,
                 0
@@ -35,26 +504,14 @@
         },
         "ImageSegmentationBox_1": {
             "nodeType": "ImageSegmentationBox",
+            "version": "1.0",
             "position": [
                 400,
                 0
             ],
             "inputs": {
                 "input": "{ImageDetectionPrompt_1.input}",
-                "bboxFolder": "{ImageDetectionPrompt_1.output}",
-                "keepFilename": true
-            }
-        },
-        "CopyFiles_1": {
-            "nodeType": "CopyFiles",
-            "position": [
-                600,
-                0
-            ],
-            "inputs": {
-                "inputFiles": [
-                    "{ImageSegmentationBox_1.output}"
-                ]
+                "bboxFolder": "{ImageDetectionPrompt_1.output}"
             }
         }
     }

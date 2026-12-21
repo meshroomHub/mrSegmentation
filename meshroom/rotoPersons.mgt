@@ -1,23 +1,676 @@
 {
     "header": {
-        "releaseVersion": "2026.1.0+develop",
-        "fileVersion": "2.1",
-        "nodesVersions": {
-            "CameraInit": "12.1",
-            "CopyFiles": "1.3",
-            "ViTMatte": "1.0",
-            "VideoSegmentationSam3Boxes": "5.0",
-            "VideoSegmentationSam3Text": "2.0"
-        },
+        "releaseVersion": "2026.1.0",
+        "fileVersion": "2.2",
         "template": true,
         "templateInfo": {
             "category": "Segmentation",
             "icon": "content_cut"
         }
     },
+    "nodeDescriptions": {
+        "CameraInit": {
+            "13.0": {
+                "inputs": {
+                    "viewpoints": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "GroupAttribute",
+                            "name": "viewpoint",
+                            "items": {
+                                "viewId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "poseId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "path": {
+                                    "type": "File",
+                                    "value": ""
+                                },
+                                "intrinsicId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "rigId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "subPoseId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "metadata": {
+                                    "type": "StringParam",
+                                    "value": ""
+                                }
+                            }
+                        }
+                    },
+                    "intrinsics": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "GroupAttribute",
+                            "name": "intrinsic",
+                            "items": {
+                                "intrinsicId": {
+                                    "type": "IntParam",
+                                    "value": -1
+                                },
+                                "useFocalLengthPrior": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "focalLength": {
+                                    "type": "FloatParam",
+                                    "value": 1000.0
+                                },
+                                "pixelRatio": {
+                                    "type": "FloatParam",
+                                    "value": 1.0
+                                },
+                                "pixelRatioLocked": {
+                                    "type": "BoolParam",
+                                    "value": true
+                                },
+                                "scaleLocked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "offsetLocked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "distortionLocked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                },
+                                "type": {
+                                    "type": "ChoiceParam",
+                                    "value": "pinhole",
+                                    "values": [
+                                        "pinhole",
+                                        "equidistant",
+                                        "equirectangular"
+                                    ]
+                                },
+                                "distortionType": {
+                                    "type": "ChoiceParam",
+                                    "value": "radialk3",
+                                    "values": [
+                                        "none",
+                                        "radialk1",
+                                        "radialk3",
+                                        "radialk3pt",
+                                        "brown",
+                                        "fisheye4",
+                                        "fisheye1"
+                                    ]
+                                },
+                                "width": {
+                                    "type": "IntParam",
+                                    "value": 0
+                                },
+                                "height": {
+                                    "type": "IntParam",
+                                    "value": 0
+                                },
+                                "sensorWidth": {
+                                    "type": "FloatParam",
+                                    "value": 36.0
+                                },
+                                "sensorHeight": {
+                                    "type": "FloatParam",
+                                    "value": 24.0
+                                },
+                                "serialNumber": {
+                                    "type": "StringParam",
+                                    "value": ""
+                                },
+                                "principalPoint": {
+                                    "type": "GroupAttribute",
+                                    "name": "principalPoint",
+                                    "items": {
+                                        "x": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        },
+                                        "y": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        }
+                                    }
+                                },
+                                "initializationMode": {
+                                    "type": "ChoiceParam",
+                                    "value": "none",
+                                    "values": [
+                                        "calibrated",
+                                        "estimated",
+                                        "unknown",
+                                        "none"
+                                    ]
+                                },
+                                "distortionInitializationMode": {
+                                    "type": "ChoiceParam",
+                                    "value": "none",
+                                    "values": [
+                                        "calibrated",
+                                        "estimated",
+                                        "unknown",
+                                        "none"
+                                    ]
+                                },
+                                "distortionParams": {
+                                    "type": "ListAttribute",
+                                    "elementDesc": {
+                                        "type": "FloatParam",
+                                        "value": 0.0
+                                    }
+                                },
+                                "undistortionOffset": {
+                                    "type": "GroupAttribute",
+                                    "name": "undistortionOffset",
+                                    "items": {
+                                        "x": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        },
+                                        "y": {
+                                            "type": "FloatParam",
+                                            "value": 0.0
+                                        }
+                                    }
+                                },
+                                "undistortionParams": {
+                                    "type": "ListAttribute",
+                                    "elementDesc": {
+                                        "type": "FloatParam",
+                                        "value": 0.0
+                                    }
+                                },
+                                "locked": {
+                                    "type": "BoolParam",
+                                    "value": false
+                                }
+                            }
+                        }
+                    },
+                    "sensorDatabase": {
+                        "type": "File",
+                        "value": "${ALICEVISION_SENSOR_DB}"
+                    },
+                    "lensCorrectionProfileInfo": {
+                        "type": "File",
+                        "value": "${ALICEVISION_LENS_PROFILE_INFO}"
+                    },
+                    "lensCorrectionProfileSearchIgnoreCameraModel": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "defaultFieldOfView": {
+                        "type": "FloatParam",
+                        "value": 45.0
+                    },
+                    "groupCameraFallback": {
+                        "type": "ChoiceParam",
+                        "value": "folder",
+                        "values": [
+                            "global",
+                            "folder",
+                            "image"
+                        ]
+                    },
+                    "rawColorInterpretation": {
+                        "type": "ChoiceParam",
+                        "value": "DCPLinearProcessing",
+                        "values": [
+                            "None",
+                            "LibRawNoWhiteBalancing",
+                            "LibRawWhiteBalancing",
+                            "DCPLinearProcessing",
+                            "DCPMetadata",
+                            "Auto"
+                        ]
+                    },
+                    "colorProfileDatabase": {
+                        "type": "File",
+                        "value": "${ALICEVISION_COLOR_PROFILE_DB}"
+                    },
+                    "errorOnMissingColorProfile": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "viewIdMethod": {
+                        "type": "ChoiceParam",
+                        "value": "metadata",
+                        "values": [
+                            "metadata",
+                            "filename"
+                        ]
+                    },
+                    "viewIdRegex": {
+                        "type": "StringParam",
+                        "value": ".*?(\\d+)"
+                    },
+                    "isSequence": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/cameraInit.sfm"
+                    }
+                }
+            }
+        },
+        "CopyFiles": {
+            "1.3": {
+                "inputs": {
+                    "inputFiles": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "output": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {}
+            }
+        },
+        "ViTMatte": {
+            "1.1": {
+                "inputs": {
+                    "input": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "inputMask": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "inputTrimap": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "extensionMask": {
+                        "type": "ChoiceParam",
+                        "value": "exr",
+                        "values": [
+                            "exr",
+                            "png",
+                            "jpg"
+                        ]
+                    },
+                    "trimapComputationMethod": {
+                        "type": "ChoiceParam",
+                        "value": "Blur",
+                        "values": [
+                            "Blur",
+                            "Morpho"
+                        ]
+                    },
+                    "kernelSize": {
+                        "type": "IntParam",
+                        "value": 31
+                    },
+                    "vitMatteModel": {
+                        "type": "ChoiceParam",
+                        "value": "Dist646",
+                        "values": [
+                            "Comp1k",
+                            "Dist646"
+                        ]
+                    },
+                    "highDetail": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "limitInferenceSize": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "inferenceSize": {
+                        "type": "ChoiceParam",
+                        "value": 1024,
+                        "values": [
+                            512,
+                            640,
+                            768,
+                            896,
+                            1024,
+                            2048
+                        ]
+                    },
+                    "useGpu": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "keepFilename": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "extensionOut": {
+                        "type": "ChoiceParam",
+                        "value": "exr",
+                        "values": [
+                            "exr",
+                            "png",
+                            "jpg"
+                        ]
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    },
+                    "matte": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/<FILESTEM>.exr"
+                    },
+                    "trimap": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/trimap_<FILESTEM>.exr"
+                    }
+                }
+            }
+        },
+        "VideoSegmentationSam3Boxes": {
+            "5.0": {
+                "inputs": {
+                    "input": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "inputx2": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "inputx4": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "bboxesFolder": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "masksFolder": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "forceSquaredBoxes": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "roundCropSize": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "boxExtensionFactor": {
+                        "type": "FloatParam",
+                        "value": 1.05
+                    },
+                    "enableTiling": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "targetTileSize": {
+                        "type": "IntParam",
+                        "value": 504
+                    },
+                    "minimalOverlap": {
+                        "type": "IntParam",
+                        "value": 16
+                    },
+                    "maximalNumberOfTilesPerDimension": {
+                        "type": "IntParam",
+                        "value": 2
+                    },
+                    "minIoU": {
+                        "type": "FloatParam",
+                        "value": 0.5
+                    },
+                    "enableBonding": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "bondingKernelSize": {
+                        "type": "IntParam",
+                        "value": 11
+                    },
+                    "segmentationModelPath": {
+                        "type": "File",
+                        "value": "${RDS_SAM3_MODEL_PATH}"
+                    },
+                    "maskInvert": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "useOnlyHighPowerGpu": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "computeOnFirstFrameOnly": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "keepFilename": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "extensionOut": {
+                        "type": "ChoiceParam",
+                        "value": "exr",
+                        "values": [
+                            "exr",
+                            "png",
+                            "jpg"
+                        ]
+                    },
+                    "drawTilesInDebug": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    },
+                    "masks": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/<FILESTEM>.exr"
+                    }
+                }
+            }
+        },
+        "VideoSegmentationSam3Text": {
+            "2.4": {
+                "inputs": {
+                    "input": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "prompt": {
+                        "type": "StringParam",
+                        "value": "person"
+                    },
+                    "referenceFrame": {
+                        "type": "IntParam",
+                        "value": 0
+                    },
+                    "segmentationModelPath": {
+                        "type": "File",
+                        "value": "${RDS_SAM3_MODEL_PATH}"
+                    },
+                    "combineFwdAndBwdSeg": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "timeSlicing": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "sliceSize": {
+                        "type": "IntParam",
+                        "value": 16
+                    },
+                    "enableBonding": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "bondingKernelSize": {
+                        "type": "IntParam",
+                        "value": 11
+                    },
+                    "maskInvert": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "outputCryptomatte": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "outputColorMasks": {
+                        "type": "BoolParam",
+                        "value": false
+                    },
+                    "useOnlyHighPowerGpu": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "keepFilename": {
+                        "type": "BoolParam",
+                        "value": true
+                    },
+                    "extensionOut": {
+                        "type": "ChoiceParam",
+                        "value": "exr",
+                        "values": [
+                            "exr",
+                            "png",
+                            "jpg"
+                        ]
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    },
+                    "bboxesFile": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/bboxes.json"
+                    },
+                    "masks": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/<FILESTEM>.exr"
+                    },
+                    "colorMasksFwdFolder": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/colorMasks/fwd"
+                    },
+                    "colorMasksFwd": {
+                        "type": "File"
+                    },
+                    "colorMasksBwdFolder": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/colorMasks/bwd"
+                    },
+                    "colorMasksBwd": {
+                        "type": "File"
+                    },
+                    "colorMasksMergedFolder": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/colorMasks/merged"
+                    },
+                    "colorMasksMerged": {
+                        "type": "File"
+                    },
+                    "cryptomatteFolder": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}/cryptomattes"
+                    },
+                    "cryptomatte": {
+                        "type": "File"
+                    }
+                }
+            }
+        }
+    },
     "graph": {
         "CameraInit_1": {
             "nodeType": "CameraInit",
+            "version": "13.0",
             "position": [
                 -200,
                 0
@@ -26,6 +679,7 @@
         },
         "CopyFiles_1": {
             "nodeType": "CopyFiles",
+            "version": "1.3",
             "position": [
                 600,
                 0
@@ -38,6 +692,7 @@
         },
         "ViTMatte_1": {
             "nodeType": "ViTMatte",
+            "version": "1.1",
             "position": [
                 400,
                 0
@@ -50,6 +705,7 @@
         },
         "VideoSegmentationSam3Boxes_1": {
             "nodeType": "VideoSegmentationSam3Boxes",
+            "version": "5.0",
             "position": [
                 200,
                 0
@@ -62,6 +718,7 @@
         },
         "VideoSegmentationSam3Text_1": {
             "nodeType": "VideoSegmentationSam3Text",
+            "version": "2.4",
             "position": [
                 0,
                 0
