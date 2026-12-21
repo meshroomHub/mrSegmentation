@@ -8,9 +8,9 @@ from meshroom.core import desc
 logger = logging.getLogger("MasksBboxes")
 
 class MasksBboxes(desc.Node):
+    """Extract bounding boxes from a set of input masks."""
 
     category = "Masks/Operations"
-    documentation = "Extract bounding boxes from a set of input masks."
 
     inputs = [
         desc.File(

@@ -6,121 +6,113 @@ from meshroom.core import desc
 from meshroom.core.utils import VERBOSE_LEVEL
 
 class FilterMasks(desc.Node):
+    """Apply selected operation to a set of input masks."""
 
     category = "Masks/Operations"
-    documentation = '''Apply selected operation to a set of input masks'''
 
     inputs = [
         desc.File(
-            name='maskFolder',
-            label='Mask Folder',
-            description='maskFolder',
-            value='Folder containing the masks to filter',
+            name="maskFolder",
+            description="Folder containing the masks to filter.",
+            value="",
         ),
 
         desc.File(
-            name='inputSfM',
-            label='SfMData',
-            description='SfMData file.',
-            value='',
+            name="inputSfM",
+            label="SfMData",
+            description="Input SfMData file.",
+            value="",
         ),
 
         desc.ChoiceParam(
-            name='filterType',
-            label='Filter Type',
-            description='''Type of filtering to apply''',
-            value='temporal_filtering',
-            values=['temporal_filtering', 'erosion', 'dilation', 'opening', 'closing', 'blur', 'guided_filtering', 'inversion'],
+            name="filterType",
+            description="Type of filtering to apply.",
+            value="temporal_filtering",
+            values=["temporal_filtering", "erosion", "dilation", "opening", "closing", "blur", "guided_filtering", "inversion"],
             exclusive=True,
         ),
 
         desc.BoolParam(
-            name='keepFilename',
-            label='keepFilename',
-            description='''Will save the masks keeping the original image name''',
-            value=True
+            name="keepFilename",
+            description="Will save the masks keeping the original image name.",
+            value=True,
         ),
 
         desc.ChoiceParam(
-            name='extension',
-            label='Input/Output File Extension',
-            description='Input/Output image file extension.',
-            value='exr',
-            values=['exr', 'png', 'jpg'],
+            name="extension",
+            label="Input/Output File Extension",
+            description="Input/Output image file extension.",
+            value="exr",
+            values=["exr", "png", "jpg"],
             exclusive=True,
         ),
         
         #options
         desc.IntParam(
-            name='kernel_size',
-            label='Filter size',
-            description='For spatial filtering, the size of the kernel. For temporal filtering, the size of the window',
+            name="kernel_size",
+            label="Filter Size",
+            description="For spatial filtering, the size of the kernel. For temporal filtering, the size of the window.",
             value=3,
             range=(3, 100000, 1),
-            enabled=lambda node:node.filterType.value in ['erosion', 'dilation', 'opening', 'closing', 'blur', 'temporal_filtering', 'guided_filtering']
+            enabled=lambda node: node.filterType.value in ["erosion", "dilation", "opening", "closing", "blur", "temporal_filtering", "guided_filtering"],
         ),
 
         desc.ChoiceParam(
-            name='kernel_shape',
-            label='Filter kernel shape',
-            description='For spatial filtering, the kernel shape of the kernel',
-            value='rect',
-            values=['rect', 'ellipse', 'cross'],
+            name="kernel_shape",
+            label="Filter Kernel Shape",
+            description="For spatial filtering, the shape of the kernel.",
+            value="rect",
+            values=["rect", "ellipse", "cross"],
             exclusive=True,
-            enabled=lambda node:node.filterType.value in ['erosion', 'dilation', 'opening', 'closing']
+            enabled=lambda node: node.filterType.value in ["erosion", "dilation", "opening", "closing"],
         ),
 
         desc.IntParam(
-            name='iterations',
-            label='Iterations',
-            description='Number of time to perform the filtering',
+            name="iterations",
+            description="Number of time to perform the filtering.",
             value=1,
             range=(1, 100000, 1),
-            enabled=lambda node:node.filterType.value in ['erosion', 'dilation']
+            enabled=lambda node: node.filterType.value in ["erosion", "dilation"],
         ),
 
         desc.BoolParam(
-            name='use_of',
-            label='Use optical flow',
-            description='Will warp the images using optical flow',
+            name="use_of",
+            label="Use Optical Flow",
+            description="Will warp the images using optical flow.",
             value=False,
-            enabled=lambda node:node.filterType.value =='temporal_filtering'
+            enabled=lambda node: node.filterType.value == "temporal_filtering",
         ),
 
         desc.FloatParam(
-            name='smoothing_strength',
-            label='Smoothing Strength',
-            description='Stength of the smoothing',
+            name="smoothing_strength",
+            label="Smoothing Strength",
+            description="Strength of the smoothing.",
             value=0.05,
             range=(0.0, 0.05, 1.0),
-            enabled=lambda node:node.filterType.value =='guided_filtering',
+            enabled=lambda node: node.filterType.value == "guided_filtering",
         ),
 
         desc.ChoiceParam(
-                name='verboseLevel',
-                label='Verbose Level',
-                description='''verbosity level (fatal, error, warning, info, debug, trace).''',
-                value='info',
-                values=VERBOSE_LEVEL,
-                exclusive=True,
-            ),
-
+            name="verboseLevel",
+            description="Verbosity level (fatal, error, warning, info, debug, trace).",
+            value="info",
+            values=VERBOSE_LEVEL,
+            exclusive=True,
+        ),
     ]
 
     outputs = [
         desc.File(
-            name='outputFolder',
-            label='outputFolder',
-            description='outputFolder',
+            name="outputFolder",
+            description="Output folder containing the filtered masks.",
             value="{nodeCacheFolder}",
         ),
         desc.File(
-            name='masks',
-            label='Masks',
-            description='Generated segmentation masks.',
-            semantic='image',
+            name="masks",
+            description="Generated segmentation masks.",
+            semantic="image",
             value=lambda attr: "{nodeCacheFolder}/" + ("<FILESTEM>" if attr.node.keepFilename.value else "<VIEW_ID>") + "." + attr.node.extension.value,
-            visible=False
+            visible=False,
         ),
     ]
 

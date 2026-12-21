@@ -62,6 +62,7 @@ class VideoSegmentationSam3Text(desc.Node):
 Based on the Segment Anything video predictor model 3, the node generates a binary mask, a colored mask and an exr
 cryptomatte from a text prompt.
 """
+
     size = avpar.DynamicViewsSize("input")
     gpu = lambda node: desc.Level.EXTREME if node.useOnlyHighPowerGpu.value else desc.Level.INTENSIVE
 
@@ -84,7 +85,6 @@ cryptomatte from a text prompt.
         ),
         desc.IntParam(
             name="referenceFrame",
-            label="Reference Frame",
             description="Frame number where text prompting starts.\n"
                         "Segmentation is propagated from this frame to the last one, then from this frame back to the first one.\n"
                         "Before the reference frame, 'forward'/'backward' outputs are relative to the propagation direction\n"
@@ -126,7 +126,6 @@ cryptomatte from a text prompt.
         ),
         desc.IntParam(
             name="bondingKernelSize",
-            label="Bonding Kernel Size",
             description="Kernel size for morphological processing applied for masks bonding.",
             value=11,
             range=(1, 255, 2),

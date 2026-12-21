@@ -11,12 +11,7 @@ import logging
 logger = logging.getLogger("ViTMatte")
 
 class ViTMatte(desc.Node):
-    size = avpar.DynamicViewsSize("input")
-    gpu = desc.Level.INTENSIVE
-    parallelization = desc.Parallelization(blockSize=50)
-
-    category = "Masks/Matting"
-    documentation = """
+    """
 This module implements a Meshroom matting node based on the ViTMatte
 (Vision Transformer Matting) network. It generates high-quality alpha
 mattes from images using either binary masks or trimaps as input prompts.
@@ -46,10 +41,15 @@ Known Limitations:
 
 """
 
+    size = avpar.DynamicViewsSize("input")
+    gpu = desc.Level.INTENSIVE
+    parallelization = desc.Parallelization(blockSize=50)
+
+    category = "Masks/Matting"
+
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file.",
             value="",
         ),
@@ -77,7 +77,6 @@ Known Limitations:
         ),
         desc.ChoiceParam(
             name="trimapComputationMethod",
-            label="Trimap Computation Method",
             description="Method to compute a trimap from a binary mask.",
             value="Blur",
             values=["Blur", "Morpho"],
@@ -85,7 +84,6 @@ Known Limitations:
         ),
         desc.IntParam(
             name="kernelSize",
-            label="Kernel Size",
             description="Gaussian blur kernel size or Erode/Dilate rectangle kernel size.",
             value=31,
             range=(3,1000,1),
@@ -100,13 +98,11 @@ Known Limitations:
         ),
         desc.BoolParam(
             name="highDetail",
-            label="High Detail",
             description="Use large model if enabled.",
             value=True,
         ),
         desc.BoolParam(
             name="limitInferenceSize",
-            label="Limit Inference Size",
             description="If enabled, input image and trimap will be resized if needed.",
             value=True,
         ),
@@ -128,7 +124,6 @@ Known Limitations:
         ),
         desc.BoolParam(
             name="keepFilename",
-            label="Keep Filename",
             description="Keep the filename of the inputs for the outputs.",
             value=True,
         ),
@@ -143,7 +138,6 @@ Known Limitations:
         ),
         desc.ChoiceParam(
             name="verboseLevel",
-            label="Verbose Level",
             description="Verbosity level (fatal, error, warning, info, debug).",
             value="info",
             values=VERBOSE_LEVEL,
@@ -160,7 +154,6 @@ Known Limitations:
         ),
         desc.File(
             name="matte",
-            label="Matte",
             description="Generated mattes.",
             semantic="image",
             value=lambda attr: "{nodeCacheFolder}/" + ("<FILESTEM>" if attr.node.keepFilename.value else "<VIEW_ID>") + "." + attr.node.extensionOut.value,

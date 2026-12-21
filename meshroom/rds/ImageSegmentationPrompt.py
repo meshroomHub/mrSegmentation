@@ -8,12 +8,7 @@ from meshroom.core.utils import VERBOSE_LEVEL
 from pyalicevision import parallelization as avpar
 
 class ImageSegmentationPrompt(desc.Node):
-    size = avpar.DynamicViewsSize("input")
-    gpu = desc.Level.INTENSIVE
-    parallelization = desc.Parallelization(blockSize=50)
-
-    category = "Masks/Image Segmentation"
-    documentation = """
+    """
 Generate a binary mask corresponding to the input text prompt.
 First a recognition model (image to tags) is launched on the input image.
 If the prompt or a synonym is detected in the returned list of tags the detection model (tag to bounded box) is launched.
@@ -22,10 +17,15 @@ If at least one bounded box is returned the segmentation model (bounded box to b
 Bounded box sizes can be increased by a ratio from 0 to 100%.
 """
 
+    size = avpar.DynamicViewsSize("input")
+    gpu = desc.Level.INTENSIVE
+    parallelization = desc.Parallelization(blockSize=50)
+
+    category = "Masks/Image Segmentation"
+
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file.",
             value="",
         ),
@@ -55,27 +55,23 @@ Bounded box sizes can be increased by a ratio from 0 to 100%.
         ),
         desc.StringParam(
             name="prompt",
-            label="Prompt",
             description="What to segment, separated by point or one item per line.",
             value="person",
             semantic="multiline",
         ),
         desc.StringParam(
             name="synonyms",
-            label="Synonyms",
             description="Synonyms to prompt separated by commas or one item per line. eg: man,woman,boy,girl,human,people can be used as synonyms of person.",
             value="man\nwoman\nboy\ngirl\nhuman\npeople",
             semantic="multiline",
         ),
         desc.BoolParam(
             name="forceDetection",
-            label="Force Detection",
             description="Launch detection step even if neither the prompt nor any synonym is recognized.",
             value=False,
         ),
         desc.FloatParam(
             name="thresholdDetection",
-            label="Threshold Detection",
             description="Threshold for detection. The lower it is, the more sensitive the detector.",
             range=(0.0, 1.0, 0.1),
             value=0.2,
@@ -102,7 +98,6 @@ Bounded box sizes can be increased by a ratio from 0 to 100%.
         ),
         desc.BoolParam(
             name="keepFilename",
-            label="Keep Filename",
             description="Keep the filename of the inputs for the outputs.",
             value=True,
         ),
@@ -123,7 +118,6 @@ Bounded box sizes can be increased by a ratio from 0 to 100%.
         ),
         desc.ChoiceParam(
             name="verboseLevel",
-            label="Verbose Level",
             description="Verbosity level (fatal, error, warning, info, debug).",
             value="info",
             values=VERBOSE_LEVEL,
@@ -140,7 +134,6 @@ Bounded box sizes can be increased by a ratio from 0 to 100%.
         ),
         desc.File(
             name="masks",
-            label="Masks",
             description="Generated segmentation masks.",
             semantic="image",
             value=lambda attr: "{nodeCacheFolder}/" + ("<FILESTEM>" if attr.node.keepFilename.value else "<VIEW_ID>") + "." + attr.node.extensionOut.value,

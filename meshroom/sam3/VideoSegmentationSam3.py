@@ -19,6 +19,7 @@ from a text prompt, a single bounding box or a set of positive and negative clic
 Text prompt and Clicks can be combined to refine results. For refinement, points must be associated to an existing submask.
 In order to associate a point to a given submask, it must be colored with the submask's color.
 """
+
     size = avpar.DynamicViewsSize("input")
     gpu = desc.Level.EXTREME
 

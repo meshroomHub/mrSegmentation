@@ -91,6 +91,7 @@ In debug mode with tile drawing enabled, masks are written as 3-channels with re
 Filenames use the original input name or the view ID depending on **Keep Filename**.
 Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace.
 """
+
     size = avpar.DynamicViewsSize("input")
     gpu = lambda node: desc.Level.EXTREME if node.useOnlyHighPowerGpu.value else desc.Level.INTENSIVE
     # _cuda_tag = "cuda24G"
@@ -102,7 +103,6 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file.",
             value="",
         ),
@@ -126,14 +126,12 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
         ),
         desc.File(
             name="masksFolder",
-            label="Masks Folder",
             description="Folder containing already-computed masks that can be used as rough masks when tiling is enabled.\n"
                         "If unset when, rough masks will be computed for each bounding box.",
             value="",
         ),
         desc.BoolParam(
             name="forceSquaredBoxes",
-            label="Force Squared Boxes",
             description="Transform rectangle boxes into square ones. The square side is the largest side of the rectangle.",
             value=False,
         ),
@@ -146,27 +144,23 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
         ),
         desc.FloatParam(
             name="boxExtensionFactor",
-            label="Box Extension Factor",
             description="Multiply all the box sides by this factor.",
             value=1.05,
             range=(1.0, 2.0, 0.01),
         ),
         desc.BoolParam(
             name="enableTiling",
-            label="Enable Tiling",
             description="Enable tiling in big boxes.",
             value=True,
         ),
         desc.IntParam(
             name="targetTileSize",
-            label="Target Tile Size",
             description="Tile size.",
             value=504,
             enabled=lambda node: node.enableTiling.value,
         ),
         desc.IntParam(
             name="minimalOverlap",
-            label="Minimal Overlap",
             description="Minimal tile overlap.",
             value=16,
             range=(1, 1008, 1),
@@ -174,7 +168,6 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
         ),
         desc.IntParam(
             name="maximalNumberOfTilesPerDimension",
-            label="Maximal Number Of Tiles Per Dimension",
             description="Maximal number of tiles for width and height.",
             value=2,
             range=(1, 8, 1),
@@ -195,7 +188,6 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
         ),
         desc.IntParam(
             name="bondingKernelSize",
-            label="Bonding Kernel Size",
             description="Kernel size for morphological processing applied for masks bonding.",
             value=11,
             range=(1, 255, 2),
@@ -222,13 +214,11 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
         ),
         desc.BoolParam(
             name="computeOnFirstFrameOnly",
-            label="Compute On First Frame Only",
             description="Compute segmentation only on the first frame.",
             value=False,
         ),
         desc.BoolParam(
             name="keepFilename",
-            label="Keep Filename",
             description="Keep the filename of the inputs for the outputs.",
             value=True,
         ),
@@ -250,7 +240,6 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
         ),
         desc.ChoiceParam(
             name="verboseLevel",
-            label="Verbose Level",
             description="Verbosity level (fatal, error, warning, info, debug).",
             value="info",
             values=VERBOSE_LEVEL,
@@ -267,7 +256,6 @@ Bounding box metadata is embedded under the `Meshroom:mrSegmentation:` namespace
         ),
         desc.File(
             name="masks",
-            label="Masks",
             description="Generated segmentation masks.",
             semantic="image",
             value=lambda attr: "{nodeCacheFolder}/" + ("<FILESTEM>" if attr.node.keepFilename.value else "<VIEW_ID>") + "." + attr.node.extensionOut.value,
