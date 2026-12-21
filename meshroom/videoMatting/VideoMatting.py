@@ -172,14 +172,12 @@ Matting node for video sequences.
         ),
         desc.File(
             name="cryptomatteFolder",
-            label="Cryptomatte Folder",
             description="Output path for the cryptomattes.",
             value="{nodeCacheFolder}/cryptomattes",
             enabled=lambda node: node.outputCryptomatte.value,
         ),
         desc.File(
             name="cryptomatte",
-            label="Cryptomatte",
             description="Cryptomatte embedded in EXR images.",
             semantic="image",
             value=lambda attr: "{nodeCacheFolder}/cryptomattes/cryptomatte_" + ("<FILESTEM>" if attr.node.keepFilename.value else "<VIEW_ID>") + ".exr",

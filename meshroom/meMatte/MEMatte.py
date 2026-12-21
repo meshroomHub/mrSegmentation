@@ -11,12 +11,7 @@ import logging
 logger = logging.getLogger("MEMatte")
 
 class MEMatte(desc.Node):
-    size = avpar.DynamicViewsSize("input")
-    gpu = desc.Level.INTENSIVE
-    parallelization = desc.Parallelization(blockSize=50)
-
-    category = "Masks/Matting"
-    documentation = """
+    """
 This module implements a Meshroom matting node based on the MEMatte 
 (Memory Efficient Matting) network. It generates high-quality alpha
 mattes from images using either binary masks or trimaps as input prompts.
@@ -44,10 +39,15 @@ mattes from images using either binary masks or trimaps as input prompts.
   processing stops with an error for that frame.
 """
 
+    size = avpar.DynamicViewsSize("input")
+    gpu = desc.Level.INTENSIVE
+    parallelization = desc.Parallelization(blockSize=50)
+
+    category = "Masks/Matting"
+
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file.",
             value="",
         ),
@@ -75,7 +75,6 @@ mattes from images using either binary masks or trimaps as input prompts.
         ),
         desc.ChoiceParam(
             name="trimapComputationMethod",
-            label="Trimap Computation Method",
             description="Method to compute a trimap from a binary mask.",
             value="Blur",
             values=["Blur", "Morpho"],

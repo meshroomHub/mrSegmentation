@@ -11,20 +11,20 @@ import logging
 logger = logging.getLogger("SDMatte")
 
 class SDMatte(desc.Node):
+    """
+Based on the SDMatte matting network, the node generates a matte from a bounding box, a mask or a set of points.
+Only one type of driving prompt must be provided for a given image.
+"""
+
     size = avpar.DynamicViewsSize("input")
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
     category = "Masks/Matting"
-    documentation = """
-Based on the SDMatte matting network, the node generates a matte from a bounding box, a mask or a set of points.
-Only one type of driving prompt must be provided for a given image.
-"""
 
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file.",
             value="",
         ),
@@ -52,16 +52,14 @@ Only one type of driving prompt must be provided for a given image.
         ),
         desc.ChoiceParam(
             name="inferenceSize",
-            label="Inference Size",
-            description="Image size for inference",
+            description="Image size for inference.",
             value=512,
             values=[512, 640, 768, 896, 1024],
             exclusive=True,
         ),
         desc.StringParam(
             name="caption",
-            label="Caption",
-            description="Caption",
+            description="Caption.",
             value="",
         ),
         desc.BoolParam(
@@ -73,7 +71,6 @@ Only one type of driving prompt must be provided for a given image.
         ),
         desc.BoolParam(
             name="keepFilename",
-            label="Keep Filename",
             description="Keep the filename of the inputs for the outputs.",
             value=True,
         ),
@@ -88,7 +85,6 @@ Only one type of driving prompt must be provided for a given image.
         ),
         desc.ChoiceParam(
             name="verboseLevel",
-            label="Verbose Level",
             description="Verbosity level (fatal, error, warning, info, debug).",
             value="info",
             values=VERBOSE_LEVEL,
@@ -97,7 +93,7 @@ Only one type of driving prompt must be provided for a given image.
         desc.ShapeList(
             name="positiveClicks",
             label="Positive Clicks",
-            description="Clicks driving the matting operations",
+            description="Clicks driving the matting operations.",
             shape=desc.Point2d(
                 name="click",
                 label="Click",
@@ -129,7 +125,6 @@ Only one type of driving prompt must be provided for a given image.
         ),
         desc.File(
             name="masks",
-            label="Masks",
             description="Generated segmentation masks.",
             semantic="image",
             value=lambda attr: "{nodeCacheFolder}/" + ("<FILESTEM>" if attr.node.keepFilename.value else "<VIEW_ID>") + "." + attr.node.extensionOut.value,

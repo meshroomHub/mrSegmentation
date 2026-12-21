@@ -8,19 +8,17 @@ from meshroom.core.utils import VERBOSE_LEVEL
 from pyalicevision import parallelization as avpar
 
 class ImageTagsExtraction(desc.Node):
+    """Generate a set of tags corresponding to recognized elements using a recognition model."""
+
     size = avpar.DynamicViewsSize("input")
     gpu = desc.Level.INTENSIVE
     parallelization = desc.Parallelization(blockSize=50)
 
     category = "Masks/Detection"
-    documentation = """
-Generate a set of tags corresponding to recognized elements using a recognition model.
-"""
 
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file.",
             value="",
         ),
@@ -39,13 +37,11 @@ Generate a set of tags corresponding to recognized elements using a recognition 
         ),
         desc.BoolParam(
             name="outputTaggedImage",
-            label="Output Tagged Image",
             description="Write source image with tags baked in.",
             value=False,
         ),
         desc.BoolParam(
             name="keepFilename",
-            label="Keep Filename",
             description="Keep the filename of the inputs for the outputs.",
             value=True,
         ),
@@ -60,7 +56,6 @@ Generate a set of tags corresponding to recognized elements using a recognition 
         ),
         desc.ChoiceParam(
             name="verboseLevel",
-            label="Verbose Level",
             description="Verbosity level (fatal, error, warning, info, debug).",
             value="info",
             values=VERBOSE_LEVEL,
@@ -77,7 +72,6 @@ Generate a set of tags corresponding to recognized elements using a recognition 
         ),
         desc.File(
             name="results",
-            label="Results",
             description="Generated images.",
             semantic="image",
             value=lambda attr: "{nodeCacheFolder}/" + ("<FILESTEM>" if attr.node.keepFilename.value else "<VIEW_ID>") + "." + attr.node.extensionOut.value,

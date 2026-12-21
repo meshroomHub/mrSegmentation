@@ -21,12 +21,12 @@ The result is stored in a new prompt '<firstPrompt>-Full'.
 - **Merge Instances**: after the merging of the secondary prompts, all the instances of '<firstPrompt>-Full'
   are merged into a single instance (id 0).
 """
+
     category = "Masks/Operations"
 
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file.",
             value="",
         ),
@@ -72,7 +72,6 @@ The result is stored in a new prompt '<firstPrompt>-Full'.
         ),
         desc.ChoiceParam(
             name="verboseLevel",
-            label="Verbose Level",
             description="Verbosity level (fatal, error, warning, info, debug).",
             value="info",
             values=VERBOSE_LEVEL,

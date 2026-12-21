@@ -8,9 +8,7 @@ from meshroom.core.utils import VERBOSE_LEVEL
 
 
 class BBoxesBlurExpansion(desc.Node):
-
-    category = "Masks/Operations"
-    documentation = """
+    """
 Expands the bounding boxes of a bboxes.json file by a margin in pixels, so that the semi-transparent parts of blurred
 objects are not cut by the crop of the matting nodes (VideoMatting...).
 
@@ -22,10 +20,11 @@ The output file has the same structure as the input one (all labels and tracking
 are no longer tight boxes around the masks: do not use it as input of a node expecting tight boxes.
 """
 
+    category = "Masks/Operations"
+
     inputs = [
         desc.File(
             name="input",
-            label="Input",
             description="SfMData file, used to match the frame numbers of the boxes with the images and blur maps.",
             value="",
         ),
@@ -37,7 +36,6 @@ are no longer tight boxes around the masks: do not use it as input of a node exp
         ),
         desc.File(
             name="blurMapFolder",
-            label="Blur Map Folder",
             description="Output folder of an ImageBlurMap node. If empty, only the minimum margin is applied.",
             value="",
         ),
@@ -50,21 +48,18 @@ are no longer tight boxes around the masks: do not use it as input of a node exp
         ),
         desc.IntParam(
             name="minBoxMargin",
-            label="Min Box Margin",
             description="Margin in pixels added on every side of every box.",
             value=16,
             range=(0, 512, 1),
         ),
         desc.FloatParam(
             name="blurMarginFactor",
-            label="Blur Margin Factor",
             description="Factor applied to the motion blur length to get the additional margin on every side.",
             value=1.0,
             range=(0.0, 5.0, 0.1),
         ),
         desc.FloatParam(
             name="blurPercentile",
-            label="Blur Percentile",
             description="Percentile of the motion blur length inside the box used to compute the margin.",
             value=95.0,
             range=(50.0, 100.0, 1.0),
@@ -78,7 +73,6 @@ are no longer tight boxes around the masks: do not use it as input of a node exp
         ),
         desc.ChoiceParam(
             name="verboseLevel",
-            label="Verbose Level",
             description="Verbosity level (fatal, error, warning, info, debug).",
             value="info",
             values=VERBOSE_LEVEL,
