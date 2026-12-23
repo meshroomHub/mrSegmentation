@@ -16,6 +16,20 @@ On Windows, use 64-bit CPython 3.10–3.12 and install the
 The plugin manager installs `triton-windows` 3.6, which provides the `triton` module for SAM 3
 and matches PyTorch 2.11.
 
+See [Hardware](README.md#hardware) for the supported GPUs.
+
+### Older NVIDIA GPUs
+
+The CUDA 12.8 build of PyTorch 2.11 does not support Maxwell, Pascal and Volta GPUs
+(GeForce GTX 9xx/10xx, Quadro M/P, Titan V, Tesla V100), and does not fall back to the CPU on them.
+For these GPUs, install the CUDA 12.6 build of the same PyTorch version in the plugin's virtual environment
+(NVIDIA driver 560 or newer), with `pip` or `uv pip`:
+```
+pip install torch==2.11.0+cu126 torchvision==0.26.0+cu126 --index-url https://download.pytorch.org/whl/cu126
+```
+For a manual installation, replace `cu128` with `cu126` in `torch-requirements.txt`.
+The CUDA 12.6 build does not support RTX 50-series GPUs.
+
 ## Manual installation
 
 For the installation, a version of Python >= 3.9 is required.

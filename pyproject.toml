@@ -47,7 +47,7 @@ explicit = true
 
 [tool.meshroom]
 publisher = "meshroomHub"
-requirements = "Nvidia GPU with CUDA >= 12.8 (driver 570+). AliceVision Python bindings with pyalicevision.parallelization (AliceVision develop from 2026.02)."
+requirements = "Nvidia GPU of the Turing generation (RTX 20 / GTX 16) or newer, with CUDA >= 12.8 (driver 570+); see README for older GPUs. AliceVision Python bindings with pyalicevision.parallelization (AliceVision develop from 2026.02)."
 # Paths are relative to the plugin root, where the assets below are downloaded.
 # An environment variable of the same name overrides them.
 env = [
