@@ -6,8 +6,8 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MPL-2.0"}
 dependencies = [
-    "torch==2.5.1",
-    "torchvision==0.20.*",
+    "torch==2.11.0",
+    "torchvision==0.26.0",
     "ram",
     "groundingdino-py==0.4.0",
     "segment-anything==1.0",
@@ -20,8 +20,7 @@ dependencies = [
     "einops",  # needed for birefnet
     "kornia",  # needed for birefnet
     "sam3",
-    "triton==3.1.0; sys_platform == 'linux' and platform_machine == 'x86_64' and python_version < '3.13'",
-    "triton-windows==3.1.*; sys_platform == 'win32'",
+    "triton-windows==3.6.*; sys_platform == 'win32'",  # torch pulls triton 3.6.0 on Linux
     "setuptools<81",  # sam3 imports pkg_resources, removed from setuptools 81
     "psutil",  # needed for sam3
     "numpy<2",  # pyalicevision is built against NumPy 1.x.
@@ -35,20 +34,20 @@ package = false
 exclude-dependencies = ["OpenImageIO"]
 
 [tool.uv.sources]
-torch = { index = "pytorch-cu124" }
-torchvision = { index = "pytorch-cu124" }
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
 ram = { git = "https://github.com/xinyu1205/recognize-anything.git", rev = "7cb804a8609e9f4b1a50b7f31436d2df40bb9481" }
 birefnet = { git = "https://github.com/meshroomHubWarehouse/BiRefNet.git", rev = "c93a617f2b81088d740c173dd2eb3690b7cdced6" }
 sam3 = { git = "https://github.com/facebookresearch/sam3.git", rev = "7f473cfd983d5eb43040ff608f66bff0d7bdcb53" }
 
 [[tool.uv.index]]
-name = "pytorch-cu124"
-url = "https://download.pytorch.org/whl/cu124"
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
 explicit = true
 
 [tool.meshroom]
 publisher = "meshroomHub"
-requirements = "Nvidia GPU with CUDA >= 12.4. AliceVision Python bindings with pyalicevision.parallelization (AliceVision develop from 2026.02)."
+requirements = "Nvidia GPU with CUDA >= 12.8 (driver 570+). AliceVision Python bindings with pyalicevision.parallelization (AliceVision develop from 2026.02)."
 # Paths are relative to the plugin root, where the assets below are downloaded.
 # An environment variable of the same name overrides them.
 env = [

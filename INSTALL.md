@@ -7,14 +7,14 @@ mrSegmentation can be installed from the Meshroom plugin manager (meshroomHub re
 meshroom_plugins install mrSegmentation
 ```
 
-The plugin manager creates the plugin's virtual environment from `pyproject.toml` (PyTorch with CUDA 12.4) and
+The plugin manager creates the plugin's virtual environment from `pyproject.toml` (PyTorch 2.11 with CUDA 12.8, required for NVIDIA RTX 50-series GPUs) and
 downloads the RAM++, Grounding DINO, SAM and SAM 3 models (about 9.9 GB) into its `models` folder.
 See [SAM 3 model](#sam-3-model) for the SAM 3 checkpoint and its license.
 
 On Windows, use 64-bit CPython 3.10–3.12 and install the
 [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-The plugin manager installs `triton-windows` 3.1, which provides the `triton` module for SAM 3
-and matches PyTorch 2.5.1.
+The plugin manager installs `triton-windows` 3.6, which provides the `triton` module for SAM 3
+and matches PyTorch 2.11.
 
 ## Manual installation
 
@@ -113,5 +113,5 @@ export RDS_SAM3_MODEL_PATH=/path/to/sam3/sam3.pt
 For a manual SAM 3 installation, use CPython 3.10–3.12 and install the Python packages in the virtual environment:
 ```
 pip install "sam3 @ git+https://github.com/facebookresearch/sam3.git@7f473cfd983d5eb43040ff608f66bff0d7bdcb53" "setuptools<81" psutil
-pip install "triton==3.1.0; sys_platform == 'linux' and platform_machine == 'x86_64'" "triton-windows==3.1.*; sys_platform == 'win32'"
+pip install "triton-windows==3.6.*; sys_platform == 'win32'"  # on Linux, PyTorch installs triton
 ```
