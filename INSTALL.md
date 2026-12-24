@@ -7,14 +7,28 @@ mrSegmentation can be installed from the Meshroom plugin manager (meshroomHub re
 meshroom_plugins install mrSegmentation
 ```
 
-The plugin manager creates the plugin's virtual environment from `pyproject.toml` (PyTorch with CUDA 12.4) and
+The plugin manager creates the plugin's virtual environment from `pyproject.toml` (PyTorch 2.11 with CUDA 12.8, required for NVIDIA RTX 50-series GPUs) and
 downloads the RAM++, Grounding DINO, SAM and SAM 3 models (about 9.9 GB) into its `models` folder.
 See [SAM 3 model](#sam-3-model) for the SAM 3 checkpoint and its license.
 
 On Windows, use 64-bit CPython 3.10–3.12 and install the
 [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe).
-The plugin manager installs `triton-windows` 3.1, which provides the `triton` module for SAM 3
-and matches PyTorch 2.5.1.
+The plugin manager installs `triton-windows` 3.6, which provides the `triton` module for SAM 3
+and matches PyTorch 2.11.
+
+See [Hardware](README.md#hardware) for the supported GPUs.
+
+### Older NVIDIA GPUs
+
+The CUDA 12.8 build of PyTorch 2.11 does not support Maxwell, Pascal and Volta GPUs
+(GeForce GTX 9xx/10xx, Quadro M/P, Titan V, Tesla V100), and does not fall back to the CPU on them.
+For these GPUs, install the CUDA 12.6 build of the same PyTorch version in the plugin's virtual environment
+(NVIDIA driver 560 or newer), with `pip` or `uv pip`:
+```
+pip install torch==2.11.0+cu126 torchvision==0.26.0+cu126 --index-url https://download.pytorch.org/whl/cu126
+```
+For a manual installation, replace `cu128` with `cu126` in `torch-requirements.txt`.
+The CUDA 12.6 build does not support RTX 50-series GPUs.
 
 ## Manual installation
 
@@ -29,6 +43,7 @@ It is recommended to install the dependencies of mrSegmentation through a virtua
 
 > [!NOTE]  
 > By default, some of the dependencies in the `requirements.txt` file install a CPU-only version of PyTorch. The plugin will run smoothly on the CPU, but for better performances, it is advised to install the GPU-enabled version of PyTorch.
+> The optional `torch-requirements.txt` file installs PyTorch with CUDA 12.8 support, which is required for NVIDIA RTX 50-series GPUs.
 
 - On Linux:
 ```
@@ -112,5 +127,5 @@ export RDS_SAM3_MODEL_PATH=/path/to/sam3/sam3.pt
 For a manual SAM 3 installation, use CPython 3.10–3.12 and install the Python packages in the virtual environment:
 ```
 pip install "sam3 @ git+https://github.com/facebookresearch/sam3.git@7f473cfd983d5eb43040ff608f66bff0d7bdcb53" "setuptools<81" psutil
-pip install "triton==3.1.0; sys_platform == 'linux' and platform_machine == 'x86_64'" "triton-windows==3.1.*; sys_platform == 'win32'"
+pip install "triton-windows==3.6.*; sys_platform == 'win32'"  # on Linux, PyTorch installs triton
 ```
