@@ -1,4 +1,4 @@
-__version__ = "2.0"
+__version__ = "2.1"
 
 import os
 from pathlib import Path
@@ -51,6 +51,13 @@ positive bounding boxes and "neg" for the negative ones.
             label="Segmentation Model",
             description="Weights file for the segmentation model.",
             value="${RDS_SAM3_MODEL_PATH}",
+        ),
+        desc.FloatParam(
+            name="confidenceThreshold",
+            label="Confidence Threshold",
+            description="Minimum detection score for a mask to be kept. Lower values keep more detections.",
+            value=0.5,
+            range=(0.0, 1.0, 0.01),
         ),
         desc.BoolParam(
             name="enableBonding",
@@ -330,7 +337,7 @@ positive bounding boxes and "neg" for the negative ones.
                 inferenceContexts.enter_context(torch.autocast("cuda", dtype=torch.bfloat16))
             inferenceContexts.enter_context(torch.inference_mode())
             model = build_sam3_image_model(checkpoint_path=chunk.node.segmentationModelPath.evalValue, device=device)
-            processor = Sam3Processor(model)
+            processor = Sam3Processor(model, confidence_threshold=chunk.node.confidenceThreshold.value)
 
             posBboxDictFromShape = self.getBboxDictWithViewIdAsKeyFromShape(chunk.node.positiveBoxes)
             negBboxDictFromShape = self.getBboxDictWithViewIdAsKeyFromShape(chunk.node.negativeBoxes)
